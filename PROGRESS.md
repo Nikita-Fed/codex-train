@@ -22,6 +22,8 @@
 7. Завершили занятие Context Management. Измерили расход Context Window и проверили изоляцию сессий, Context Compaction и Session Handoff. Результаты записали в [конспекте третьего занятия](training/lesson-03.md).
 8. Завершили проверку работоспособности проекта на Windows 11. Результаты внесли в [конспект первого занятия](training/lesson-01.md#проверка-на-windows-11).
 
+9. Завершили занятие Skills. Создали `session-handoff` и `java-code-review`, проверили User-level Skills в Codex CLI и IntelliJ IDEA, провели A/B-тестирование Code Review и доработали Workflow по его результатам. Подробности в [конспекте четвёртого занятия](training/lesson-04.md).
+
 ## Текущее состояние проекта
 
 Работу перенесли на личный ноутбук с Windows. Основной инструмент обучения — Codex в IntelliJ IDEA, дополнительный — Codex CLI.
@@ -38,4 +40,4 @@
 
 ## Следующий этап обучения
 
-Создать Skill `session-handoff` на основе исторического примера в [HANDOFF.md](HANDOFF.md). Затем изучить Subagents.
+Урок №5 — Subagents и Multi-agent Workflow.
