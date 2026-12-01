@@ -23,6 +23,7 @@
 8. Завершили проверку работоспособности проекта на Windows 11. Результаты внесли в [конспект первого занятия](training/lesson-01.md#проверка-на-windows-11).
 
 9. Завершили занятие Skills. Создали `session-handoff` и `java-code-review`, проверили User-level Skills в Codex CLI и IntelliJ IDEA, провели A/B-тестирование Code Review и доработали Workflow по его результатам. Подробности в [конспекте четвёртого занятия](training/lesson-04.md).
+10. Завершили урок №5 — Subagents and Multi-agent Workflow. Проверили делегирование, передачу контекста, Lifecycle, Custom Agent для Code Review и параллельную работу с файлами. Результаты и ограничения измерений записали в [конспекте пятого занятия](training/lesson-05.md).
 
 ## Текущее состояние проекта
 
@@ -40,4 +41,5 @@
 
 ## Следующий этап обучения
 
-Урок №5 — Subagents и Multi-agent Workflow.
+1. Practical Multi-agent Development.
+2. Симуляция 30-минутного собеседования Java Tech Lead.

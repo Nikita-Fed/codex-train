@@ -13,9 +13,15 @@ Identify the repository, review target and comparison base. Read applicable repo
 - **Commit:** compare the commit to its sole parent, or use the empty tree for a root commit. For a merge commit, use the parent specified by the user. Ask which parent to use if the base is ambiguous.
 - **Branches:** compare the merge base of base and target to the target. For an explicit tip-to-tip request, compare the two tips. If there are several merge bases, resolve the baseline explicitly. Report the comparison and resolved IDs.
 
-Run [Get-GitReviewContext.ps1](scripts/Get-GitReviewContext.ps1) first when compatible PowerShell (5.1 or later) is available. Select `-Mode WorkingTree`, `-Mode Commit -Commit <ref> [-Parent <ref>]`, or `-Mode Branch -Base <ref> -Target <ref> [-TipToTip]`. Pass `-Repository <path>` as needed. The script emits the scope and patches to stdout and lists untracked paths separately. Read relevant untracked contents directly.
+Prefer [get-git-review-context.sh](scripts/get-git-review-context.sh) to collect Git context. Select `--mode WorkingTree` (default), `--mode Commit --commit <ref> [--parent <ref>]`, or `--mode Branch --base <ref> --target <ref> [--tip-to-tip]`. Pass `--repository <path>` if the review repository differs from the current directory. The script emits scope headings and patches to stdout and lists untracked paths separately. Read relevant untracked contents directly.
 
-If PowerShell or the script is unavailable, or the script fails, discard partial output and fall back to the same scope using `git --no-optional-locks` from the repository root:
+From this skill's directory on Linux or macOS, invoke the helper with `bash ./scripts/get-git-review-context.sh` and the selected options. On Windows, invoke Git Bash via its absolute installation path from PowerShell. A bare `bash` can select WSL.
+
+```powershell
+& 'C:/Program Files/Git/bin/bash.exe' './scripts/get-git-review-context.sh' --repository 'C:/path with spaces/repo' --mode WorkingTree
+```
+
+If Bash or the helper is unavailable, or the helper exits nonzero, discard partial output and fall back to the same scope using `git --no-optional-locks` from the repository root:
 
 - Working tree: `diff --no-ext-diff --no-textconv HEAD --`, `diff --cached --no-ext-diff --no-textconv --`, `diff --no-ext-diff --no-textconv --` and `ls-files --others --exclude-standard`. If HEAD is absent, use the last three commands.
 - Historical: resolve refs with `rev-parse --verify --end-of-options <ref>^{commit}` (quote revision expressions in the shell). Inspect parents with `rev-list --parents -n 1 <id>` and branch bases with `merge-base --all <base-id> <target-id>`. Run `diff --no-ext-diff --no-textconv <base-id> <target-id> --`. For a root commit use `diff-tree --root --no-commit-id -r -p --no-ext-diff --no-textconv <id> --`.
